@@ -11,8 +11,5 @@ The current site opens on a game-style screen with a single line of welcome text
 - A competition board with filters. Rows flip in when you filter, which shows what changed.
 - Accessible: skip link, visible focus, semantic details/summary, live text countdown, reduced-motion respected.
 
-## Files
-- `index.html` (the whole page)
-- 
 ## Content and data
 Competition names, prizes and dates come from public listings checked in November 2026. The countdown target is 15 December 2026, 9:00 IST, taken from the earliest finals date listed. Change `TARGET` at the top of the script when the official date is announced.
