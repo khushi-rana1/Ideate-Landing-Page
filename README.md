@@ -13,9 +13,6 @@ The current site opens on a game-style screen with a single line of welcome text
 
 ## Files
 - `index.html` (the whole page)
-
-## Run it
-Open `index.html` in a browser. To host it, push to GitHub and turn on Settings, Pages, Deploy from branch, main, / (root).
-
+- 
 ## Content and data
 Competition names, prizes and dates come from public listings checked in November 2026. The countdown target is 15 December 2026, 9:00 IST, taken from the earliest finals date listed. Change `TARGET` at the top of the script when the official date is announced.
