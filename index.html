@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techfest 2026 | IIT Bombay</title>
+<meta name="description" content="Techfest is IIT Bombay’s student-run science and technology festival. Finals begin 15 December 2026 at Powai, Mumbai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F6C90E;--k:#17140D;--w:#FFFCF0;--b:#1236B8;--r:#C8321E}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-size:1.0625rem;line-height:1.55;color:var(--k);background:var(--y)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--k);color:var(--y);padding:.6rem 1rem;z-index:20}
+.skip:focus{left:0}
+h1,h2,h3{font-stretch:62%;font-weight:900;line-height:.92;letter-spacing:-.01em}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.mark{font-stretch:62%;font-weight:900;font-size:1.7rem;text-decoration:none;letter-spacing:.01em}
+nav a{margin-left:1.4rem;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--k)}
+.hero>*{min-width:0}
+.hero{display:grid;gap:2rem;padding:1.5rem 0 3.5rem;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding-top:2.5rem}}
+.hero h1{font-size:clamp(3.4rem,8.2vw,7.6rem);overflow-wrap:anywhere}
+.hero p.lead{font-size:1.3rem;max-width:30ch;margin:1.4rem 0 1.8rem;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.85rem 1.5rem;font-weight:800;text-decoration:none;border:3px solid var(--k)}
+.btn.main{background:var(--k);color:var(--y)}
+.btn.main:hover{background:var(--r);border-color:var(--r);color:var(--w)}
+.btn.alt:hover{background:var(--k);color:var(--y)}
+.clock{position:relative}
+#dots{display:block;width:100%;height:auto;aspect-ratio:11/7;touch-action:pan-y}
+.clock p{font-weight:800;font-size:1.25rem;margin-top:.4rem}
+.clock .hms{font-variant-numeric:tabular-nums;font-weight:500}
+.check{height:26px;background:repeating-conic-gradient(var(--k) 0 25%,var(--y) 0 50%) 0 0/26px 26px}
+.board{background:var(--k);color:var(--y);padding:4rem 0 4.5rem}
+.board h2{font-size:clamp(2.6rem,7vw,5rem);margin-bottom:.8rem}
+.board .intro{max-width:52ch;color:#F3E7B1;margin-bottom:1.8rem}
+.filters{display:flex;gap:1.4rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.filters button{font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--y);padding:.2rem 0;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--y)}
+.filters button:hover{color:var(--w)}
+.rows{list-style:none;padding:0;border-top:2px solid var(--y)}
+.rows li{display:grid;gap:.2rem 1.5rem;padding:1.2rem 0;border-bottom:1px solid #5a4f1c;transform-origin:top}
+@media(min-width:800px){.rows li{grid-template-columns:2.2fr .9fr 1.5fr 1.2fr;align-items:baseline}.rows .note{grid-column:1/-1}}
+.rows h3{font-size:2rem;font-stretch:75%}
+.rows .k{font-weight:700}
+.rows .note{color:#F3E7B1;font-size:.95rem}
+.rows li.flip{animation:flip .38s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes flip{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+.fine{margin-top:1.2rem;font-size:.9rem;color:#D9CD94;max-width:70ch}
+.paper{background:var(--w);padding:4.5rem 0}
+.paper .cols{display:grid;gap:3rem}
+@media(min-width:900px){.paper .cols{grid-template-columns:1fr 1fr}}
+.paper h2{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:1.2rem}
+details{border-top:2px solid var(--k);padding:.9rem 0}
+details:last-of-type{border-bottom:2px solid var(--k)}
+summary{cursor:pointer;font-weight:800;font-size:1.35rem;font-stretch:80%;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:.5rem;max-width:46ch}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:.6rem;padding:.9rem 0;border-top:2px solid var(--k)}
+.steps li::before{content:counter(s);font-stretch:62%;font-weight:900;font-size:2.4rem;line-height:1}
+.steps a{color:var(--b);font-weight:700}
+footer{background:var(--y);padding:2.5rem 0 3rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem}
+footer b{font-stretch:62%;font-weight:900;font-size:2rem;display:block}
+.bar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--r);transform:scaleX(0);transform-origin:left;z-index:30}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rows li.flip{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">Techfest</a>
+    <nav aria-label="Main"><a href="#board">Competitions</a><a href="#about">What’s on</a><a href="#visit">Visit</a></nav>
+  </header>
+  <main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">Techfest 2026</h1>
+      <p class="lead">IIT Bombay’s student-run science and technology festival. Finals begin at Powai on 15 December.</p>
+      <div class="cta"><a class="btn main" href="https://techfest.org">Register on techfest.org</a><a class="btn alt" href="#board">See the competitions</a></div>
+    </div>
+    <div class="clock">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <p><span id="d">16</span> days to go <span class="hms" id="hms"></span></p>
+    </div>
+  </section>
+  </main>
+</div>
+<div class="check" aria-hidden="true"></div>
+
+<section class="board" id="board" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">Competition board</h2>
+    <p class="intro">Four of the competitions running up to the finals. Pick an area to filter the board.</p>
+    <div class="filters" role="group" aria-label="Filter by area">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="AI" aria-pressed="false">AI</button>
+      <button type="button" data-f="Innovation" aria-pressed="false">Innovation</button>
+      <button type="button" data-f="Robotics" aria-pressed="false">Robotics</button>
+    </div>
+    <ul class="rows" id="rows">
+      <li data-a="AI"><h3>Perceptron Hackathon</h3><span class="k">AI</span><span>Prize pool ₹2,00,000</span><span>Finals 15–18 Dec</span><span class="note">Hybrid: online abstract round, then in-person finals at IIT Bombay. Presented by the IIT Bombay–Optiver AI Innovation Lab.</span></li>
+      <li data-a="Innovation"><h3>India @ 71/100 Challenge</h3><span class="k">Innovation</span><span>Prize pool ₹1,00,000</span><span>Finals 16–18 Dec</span><span class="note">Practical, evidence-based solutions for underserved communities in India.</span></li>
+      <li data-a="Robotics"><h3>RoboReach</h3><span class="k">Robotics</span><span>Zonal pool ₹4,80,000</span><span>Finals at IIT Bombay</span><span class="note">Operate a robotic arm through precise pick-and-place tasks. Qualify in a zonal round, then come to the Grand Finale. The pool covers five zonal challenges.</span></li>
+      <li data-a="Robotics"><h3>Meshmerize</h3><span class="k">Robotics</span><span>Prizes on techfest.org</span><span>Dates on techfest.org</span><span class="note">The line follower bot competition, now a national-level robotics event.</span></li>
+    </ul>
+    <p class="fine">Details come from public competition listings checked in November 2026. Confirm dates and prizes on each event page at techfest.org before you register.</p>
+  </div>
+</section>
+
+<section class="paper" id="about">
+  <div class="wrap cols">
+    <div>
+      <h2>What’s on</h2>
+      <p style="max-width:46ch;margin-bottom:1.6rem">Techfest began in 1998 and is organised entirely by IIT Bombay students, funded mainly by sponsorships. The festival has four parts. Open any of them.</p>
+      <details name="p" open><summary>Competitions</summary><p>The 2025–26 edition listed more than 25, across finance, AI, cybersecurity, robotics and motorsport. Zonal rounds run in other cities, and the best teams travel to Powai.</p></details>
+      <details name="p"><summary>Lectures</summary><p>Past speakers include the 14th Dalai Lama and the umpire Simon Taufel, and scientists from ISRO and DRDO.</p></details>
+      <details name="p"><summary>Exhibitions</summary><p>Exhibitors have included ISRO, the Indian Navy and NDMA. Since 2009–10 a night programme called Scintillations has added shows after dark.</p></details>
+      <details name="p"><summary>Workshops</summary><p>Sessions where you build or code something yourself instead of watching a demo.</p></details>
+    </div>
+    <div id="visit">
+      <h2>Plan your visit</h2>
+      <ol class="steps">
+        <li><span>Register and choose your events at <a href="https://techfest.org">techfest.org</a>.</span></li>
+        <li><span>If a zonal round is held near you, qualify there. If not, check whether the event takes online entries.</span></li>
+        <li><span>Come to IIT Bombay, Powai, Mumbai 400076 for the finals, starting 15 December.</span></li>
+        <li><span>Stuck on anything? Write to <a href="mailto:info@techfest.org">info@techfest.org</a>.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><div><b>Techfest</b>IIT Bombay, Powai, Mumbai 400076</div><div>Concept landing page for techfest.org.<br>Built with plain HTML, CSS and JavaScript. No images, no 3D.</div></div></footer>
+
+<script>
+(function(){
+var TARGET=new Date("2026-12-15T09:00:00+05:30");
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var F={0:"01110100011001110101100110001001110",1:"00100011000010000100001000010001110",2:"01110100010000100010001000100011111",3:"11110000010000101110000010000111110",4:"00010001100101010010111110001000010",5:"11111100001111000001000011000101110",6:"00110010001000011110100011000101110",7:"11111000010001000100010000100001000",8:"01110100011000101110100011000101110",9:"01110100011000101111000010001001100"};
+var cv=document.getElementById("dots"),cx=cv.getContext("2d"),P=[],mx=-999,my=-999,cell=0,dpr=1,W=0,H=0,run=false;
+function days(){return Math.max(0,Math.floor((TARGET-new Date())/864e5))}
+function build(){
+  var r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;W=r.width;H=r.height;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  cell=Math.min(W/11,H/7);var ox=(W-11*cell)/2,oy=(H-7*cell)/2;
+  var s=String(days()).padStart(2,"0").slice(-2);P=[];
+  for(var d=0;d<2;d++){var g=F[s[d]];
+    for(var i=0;i<35;i++){var c=i%5,rw=(i/5)|0,hx=ox+(d*6+c+.5)*cell,hy=oy+(rw+.5)*cell;
+      P.push({hx:hx,hy:hy,x:reduce?hx:Math.random()*W,y:reduce?hy:Math.random()*H,vx:0,vy:0,on:g[i]==="1"})}}
+}
+function draw(){
+  cx.clearRect(0,0,W,H);var rad=cell*.34,lit="#17140D";
+  for(var i=0;i<P.length;i++){var p=P[i];
+    if(!p.on){cx.globalAlpha=.13;cx.fillStyle=lit;cx.beginPath();cx.arc(p.hx,p.hy,rad*.6,0,6.3);cx.fill();continue}
+    cx.globalAlpha=1;cx.fillStyle=lit;cx.beginPath();cx.arc(p.x,p.y,rad,0,6.3);cx.fill()}
+  cx.globalAlpha=1;
+}
+function step(){
+  for(var i=0;i<P.length;i++){var p=P[i];if(!p.on)continue;
+    var dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy,R=cell*2.2;
+    if(d2<R*R&&d2>1){var d=Math.sqrt(d2),f=(R-d)/R*5;p.vx+=dx/d*f;p.vy+=dy/d*f}
+    p.vx+=(p.hx-p.x)*.07;p.vy+=(p.hy-p.y)*.07;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy}
+  draw();requestAnimationFrame(step)
+}
+function start(){build();draw();if(!reduce&&!run){run=true;requestAnimationFrame(step)}}
+function pos(e){var r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;mx=t.clientX-r.left;my=t.clientY-r.top}
+cv.addEventListener("mousemove",pos);cv.addEventListener("touchmove",pos,{passive:true});
+cv.addEventListener("mouseleave",function(){mx=my=-999});
+var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){build();if(reduce)draw()},150)});
+start();
+var dEl=document.getElementById("d"),hEl=document.getElementById("hms");
+function tick(){var ms=Math.max(0,TARGET-new Date()),s=Math.floor(ms/1000);
+  dEl.textContent=Math.floor(s/86400);
+  var h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60;
+  hEl.textContent="and "+h+"h "+String(m).padStart(2,"0")+"m "+String(c).padStart(2,"0")+"s"}
+tick();setInterval(tick,1000);
+var btns=document.querySelectorAll(".filters button"),rows=document.querySelectorAll("#rows li");
+btns.forEach(function(b){b.addEventListener("click",function(){
+  btns.forEach(function(x){x.setAttribute("aria-pressed",x===b)});var f=b.dataset.f,n=0;
+  rows.forEach(function(r){var show=f==="all"||r.dataset.a===f;r.hidden=!show;r.classList.remove("flip");
+    if(show){r.style.setProperty("--i",n++);void r.offsetWidth;r.classList.add("flip")}})})});
+var bar=document.getElementById("bar");
+addEventListener("scroll",function(){var h=document.documentElement;bar.style.transform="scaleX("+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+")"},{passive:true});
+})();
+</script>
+</body>
+</html>
